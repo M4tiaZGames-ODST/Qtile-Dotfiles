@@ -22,7 +22,7 @@ floating_layout = layout.Floating(
         Match(wm_class="pavucontrol"),
     ],
     border_focus="#89b4fa",
-    border_normal="313244",
+    border_normal="#313244",
     border_width=2,
 )
 

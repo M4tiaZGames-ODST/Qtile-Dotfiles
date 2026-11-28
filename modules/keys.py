@@ -24,8 +24,8 @@ keys = [
 
     Key([mod], "q", lazy.window.kill(), desc="Close window"),
 
-    Key([mod, "mod1"], "f", lazy.window.toogle_fullscreen(), desc="Toogle fullscreen"),
-    Key([mod, "shift"], "f", lazy.window.toogle_floating(), desc="Toogle floating"),
+    Key([mod, "mod1"], "f", lazy.window.toggle_fullscreen(), desc="Toogle fullscreen"),
+    Key([mod, "shift"], "f", lazy.window.toggle_floating(), desc="Toogle floating"),
 
     Key([mod], "Tab", lazy.next_layout(), desc="Next layout"),
 

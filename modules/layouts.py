@@ -8,7 +8,7 @@ layouts = [
     # Columnas dinámicas
     layout.Columns(
         border_focus="#89b4fa",
-        border_normal="313244",
+        border_normal="#313244",
         border_width=2,
         margin=6
     ),
