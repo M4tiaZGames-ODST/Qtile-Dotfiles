@@ -127,6 +127,12 @@ screens = [
                 widget.Prompt(foreground="#f9e2af"),
                 widget.WindowName(max_chars=50, foreground="#cdd6f4", empty_group_string="Desktop"),
                 widget.Volume(foreground="#a6e3a1", padding=6),
+                widget.Battery(
+                    format=" {char} {percent:2.0%}",
+                    foreground="#a6e3a1",
+                    low_foreground="#f38ba8",
+                    padding=6,
+                ),
                 widget.StatusNotifier(padding=6),
                 widget.Clock(format="%H:%M  %a %d %b", foreground="#cdd6f4"),
                 widget.QuickExit(default_text="⏻", countdown_start=3, foreground="#f38ba8"),
