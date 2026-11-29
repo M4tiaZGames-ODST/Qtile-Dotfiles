@@ -13,19 +13,20 @@ if [[ -n "$xlock" ]]; then
         -delay 35000 \
         -ncolors 48 \
         -saturation 0.55 \
-        -background "#1e1e2e" \
-        -foreground "#b4befe" \
+        -background "#111827" \
+        -foreground "#51a2da" \
         -font "-misc-liberation mono-bold-r-normal--32-231-100-100-m-0-iso10646-1" \
         -planfont "-misc-liberation mono-medium-r-normal--18-130-100-100-m-0-iso10646-1" \
-        -icongeometry 192x192 \
+        -icongeometry 224x224 \
         -erasemode spiral \
         -erasedelay 12000 \
         -erasetime 1 \
-        -username "USUARIO" \
-        -password "CONTRASENA" \
-        -info "QTILE BLOQUEADO  |  ESCRIBE TU CONTRASENA PARA CONTINUAR" \
+        -username "FEDORA 45  |  QTILE" \
+        -password "CLAVE DE ACCESO" \
+        -info "FEDORA LINUX 45  |  QTILE  |  ESCRIBE TU CLAVE PARA CONTINUAR" \
         -validate "VERIFICANDO..." \
         -invalid "CLAVE INCORRECTA  |  INTENTA DE NUEVO" \
+        -timeelapsed \
         -showdate
 fi
 

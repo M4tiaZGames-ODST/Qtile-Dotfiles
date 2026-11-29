@@ -166,7 +166,7 @@ screens = [
 
                 ColorBattery(
                     format=" {char}  {percent:2.0%}",
-                    charge_char="",
+                    charge_char="󰂄",
                     discharge_char="",
                     full_char="",
                     empty_char="",
