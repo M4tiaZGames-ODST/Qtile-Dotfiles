@@ -30,6 +30,8 @@ class ColorBattery(widget.Battery):
 
 class ColorVolume(widget.Volume):
     def _update_drawer(self) -> None:
-        if self.volume is not None and not self.is_mute:
-            self.unmute_foreground = _volume_color(self.volume)
+        if self.volume is not None:
+            color = _volume_color(self.volume)
+            self.unmute_foreground = color
+            self.mute_foreground = color
         super()._update_drawer()

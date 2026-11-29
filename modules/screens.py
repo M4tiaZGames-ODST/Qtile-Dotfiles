@@ -143,7 +143,6 @@ screens = [
 
                 ColorVolume(
                     foreground=colors["green"],
-                    mute_foreground=colors["red"],
                     unmute_format="󰕾  {volume}%",
                     mute_format="󰝟  MUTE",
                     get_volume_command=(
