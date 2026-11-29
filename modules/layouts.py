@@ -14,7 +14,7 @@ layouts = [
     ),
 
     # Una ventana ocupa toda la pantalla
-    layout.Max(),
+    layout.Max(margin=10),
 
     # Distribución principal y secundaria
     layout.MonadTall(

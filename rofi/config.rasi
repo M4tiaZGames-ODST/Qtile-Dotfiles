@@ -1,0 +1,122 @@
+configuration {
+    modi: "drun,run,window";
+    show-icons: true;
+    icon-theme: "Adwaita";
+    font: "JetBrainsMono Nerd Font 11";
+    drun-display-format: "{name}";
+    location: 0;
+    width: 42%;
+    lines: 8;
+    fixed-num-lines: true;
+    matching: "fuzzy";
+    terminal: "ghostty";
+}
+
+* {
+    background: #1e1e2e;
+    background-alt: #181825;
+    surface: #313244;
+    foreground: #cdd6f4;
+    muted: #a6adc8;
+    accent: #b4befe;
+    blue: #89b4fa;
+    background-color: transparent;
+    text-color: @foreground;
+    border-color: @accent;
+    spacing: 8px;
+}
+
+window {
+    width: 42%;
+    padding: 18px;
+    border: 2px;
+    border-radius: 12px;
+    border-color: @accent;
+    background-color: @background-alt;
+}
+
+mainbox {
+    spacing: 12px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding: 10px 12px;
+    spacing: 8px;
+    border: 1px;
+    border-radius: 8px;
+    border-color: @surface;
+    background-color: @surface;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @accent;
+}
+
+entry {
+    placeholder: "Buscar aplicaciones...";
+    placeholder-color: @muted;
+    text-color: @foreground;
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    spacing: 4px;
+    scrollbar: true;
+    fixed-height: true;
+    border: 0;
+}
+
+element {
+    padding: 8px 10px;
+    spacing: 10px;
+    border: 0;
+    border-radius: 7px;
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @foreground;
+}
+
+element alternate.normal {
+    background-color: #232336;
+    text-color: @foreground;
+}
+
+element selected.normal {
+    background-color: @accent;
+    text-color: @background;
+}
+
+element selected.active {
+    background-color: @blue;
+    text-color: @background;
+}
+
+element selected.urgent {
+    background-color: #f38ba8;
+    text-color: @background;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    highlight: bold;
+}
+
+element-icon {
+    size: 1.25em;
+    background-color: transparent;
+}
+
+scrollbar {
+    width: 4px;
+    handle-width: 4px;
+    handle-color: @accent;
+    background-color: @surface;
+}

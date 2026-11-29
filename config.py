@@ -4,6 +4,8 @@
 
 from libqtile import qtile
 
+import modules.animations
+import modules.session
 from modules.keys import keys
 from modules.groups import groups, group_keys
 from modules.layouts import layouts

@@ -17,10 +17,16 @@ mouse = [
         start=lazy.window.get_position(),
     ),
 
-    # Redimensionar ventanas flotantes
+    # Redimensionar con el botón derecho o con Shift + botón izquierdo
     Drag(
         [mod],
         "Button3",
+        lazy.window.set_size_floating(),
+        start=lazy.window.get_size(),
+    ),
+    Drag(
+        [mod, "shift"],
+        "Button1",
         lazy.window.set_size_floating(),
         start=lazy.window.get_size(),
     ),

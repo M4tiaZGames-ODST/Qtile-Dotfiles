@@ -1,6 +1,7 @@
 from libqtile.config import Key
 from libqtile.lazy import lazy
 
+from .powermenu import open_power_menu
 from .settings import mod, terminal, browser, file_manager
 
 
@@ -15,8 +16,30 @@ keys = [
     Key([mod], "f", lazy.spawn(browser), desc="Browser"),
     Key([mod], "e", lazy.spawn(file_manager), desc="File Manager"),
 
-    Key([mod], "d", lazy.spawncmd(), desc="Application launcher"),
-    Key([mod], "r", lazy.spawncmd(), desc="Run command"),
+    Key(
+        [mod],
+        "d",
+        lazy.spawn("rofi -config ~/.config/qtile/rofi/config.rasi -show drun"),
+        desc="Application launcher",
+    ),
+    Key(
+        [mod],
+        "r",
+        lazy.spawn("rofi -config ~/.config/qtile/rofi/config.rasi -show run"),
+        desc="Run command",
+    ),
+    Key(
+        [mod],
+        "w",
+        lazy.spawn("rofi -config ~/.config/qtile/rofi/config.rasi -show window"),
+        desc="Window switcher",
+    ),
+    Key(
+        [mod, "shift"],
+        "q",
+        lazy.function(open_power_menu),
+        desc="Open power menu",
+    ),
 
     # =====================================
     # Gestión de ventanas
