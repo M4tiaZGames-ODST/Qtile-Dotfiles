@@ -15,16 +15,17 @@ if [[ -n "$xlock" ]]; then
         -saturation 0.55 \
         -background "#1e1e2e" \
         -foreground "#b4befe" \
-        -bg "#1e1e2e" \
-        -fg "#cdd6f4" \
+        -font "-misc-liberation mono-bold-r-normal--32-231-100-100-m-0-iso10646-1" \
+        -planfont "-misc-liberation mono-medium-r-normal--18-130-100-100-m-0-iso10646-1" \
+        -icongeometry 192x192 \
         -erasemode spiral \
         -erasedelay 12000 \
         -erasetime 1 \
-        -username "Usuario:" \
-        -password "Contraseña:" \
-        -info "Escribe tu contraseña para desbloquear" \
-        -validate "Verificando contraseña..." \
-        -invalid "Contraseña incorrecta" \
+        -username "USUARIO" \
+        -password "CONTRASENA" \
+        -info "QTILE BLOQUEADO  |  ESCRIBE TU CONTRASENA PARA CONTINUAR" \
+        -validate "VERIFICANDO..." \
+        -invalid "CLAVE INCORRECTA  |  INTENTA DE NUEVO" \
         -showdate
 fi
 
