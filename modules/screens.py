@@ -9,6 +9,7 @@ from .bar_menus import (
 )
 from .dock import dock
 from .powermenu import open_power_menu
+from .status_widgets import ColorBattery, ColorVolume
 
 from .settings import colors, font, font_size
 
@@ -35,15 +36,15 @@ screens = [
     Screen(
         top=bar.Bar(
             [
-                widget.Spacer(length=8),
+                widget.Spacer(length=6),
 
                 widget.TextBox(
                     text="󰀻",
                     font=font,
-                    fontsize=15,
+                    fontsize=14,
                     foreground=colors["accent"],
                     background=colors["background_alt"],
-                    padding=14,
+                    padding=10,
                     mouse_callbacks={
                         "Button1": lazy.spawn(
                             "rofi -config ~/.config/qtile/rofi/config.rasi -show drun"
@@ -58,7 +59,7 @@ screens = [
                     mode="text",
                     foreground=colors["accent"],
                     background=colors["background_alt"],
-                    padding=8,
+                    padding=6,
                 ),
 
                 widget.Spacer(length=6),
@@ -66,7 +67,7 @@ screens = [
                 widget.GroupBox(
                     font=font,
                     fontsize=font_size,
-                    padding=6,
+                    padding=4,
                     borderwidth=0,
                     active=colors["foreground"],
                     inactive=colors["foreground_alt"],
@@ -85,11 +86,11 @@ screens = [
                     hide_unused=True,
                 ),
 
-                widget.Spacer(length=6),
+                widget.Spacer(length=4),
 
                 widget.Prompt(
                     foreground=colors["yellow"],
-                    padding=6,
+                    padding=4,
                 ),
 
                 widget.Spacer(),
@@ -101,7 +102,7 @@ screens = [
                     background=colors["background_alt"],
                     empty_group_string=" Escritorio",
                     max_chars=56,
-                    padding=8,
+                    padding=6,
                 ),
 
                 widget.Spacer(),
@@ -111,14 +112,14 @@ screens = [
                     measure_mem="G",
                     foreground=colors["accent_alt"],
                     background=colors["background_alt"],
-                    padding=10,
+                    padding=6,
                     update_interval=5,
                 ),
 
                 widget.Sep(
                     linewidth=1,
                     size_percent=40,
-                    padding=5,
+                    padding=4,
                     foreground=colors["border"],
                 ),
 
@@ -127,7 +128,7 @@ screens = [
                     update_interval=2,
                     foreground=colors["accent"],
                     background=colors["background_alt"],
-                    padding=8,
+                    padding=6,
                     mouse_callbacks={
                         "Button1": open_cpu_menu,
                     },
@@ -136,11 +137,11 @@ screens = [
                 widget.Sep(
                     linewidth=1,
                     size_percent=40,
-                    padding=5,
+                    padding=4,
                     foreground=colors["border"],
                 ),
 
-                widget.Volume(
+                ColorVolume(
                     foreground=colors["green"],
                     mute_foreground=colors["red"],
                     unmute_format="󰕾  {volume}%",
@@ -155,7 +156,7 @@ screens = [
                     volume_up_command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+",
                     volume_down_command="wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-",
                     update_interval=2,
-                    padding=7,
+                    padding=5,
                     background=colors["background_alt"],
                     mouse_callbacks={
                         "Button1": open_volume_menu,
@@ -164,15 +165,18 @@ screens = [
 
                 widget.Spacer(length=3),
 
-                widget.Battery(
+                ColorBattery(
                     format=" {char}  {percent:2.0%}",
                     charge_char="",
                     discharge_char="",
                     full_char="",
                     empty_char="",
-                    foreground=colors["yellow"],
+                    foreground=colors["green"],
                     low_foreground=colors["red"],
-                    padding=8,
+                    low_percentage=0.20,
+                    show_short_text=False,
+                    update_interval=30,
+                    padding=5,
                     background=colors["background_alt"],
                     mouse_callbacks={
                         "Button1": open_battery_menu,
@@ -182,50 +186,50 @@ screens = [
                 widget.Sep(
                     linewidth=1,
                     size_percent=40,
-                    padding=7,
+                    padding=5,
                     foreground=colors["border"],
                 ),
 
                 widget.StatusNotifier(
-                    padding=8,
+                    padding=6,
                     background=colors["background_alt"],
                 ),
 
                 widget.Sep(
                     linewidth=1,
                     size_percent=40,
-                    padding=7,
+                    padding=5,
                     foreground=colors["border"],
                 ),
 
                 widget.Clock(
                     format="   %d %b        %H:%M:%S",
                     foreground=colors["accent_alt"],
-                    padding=9,
+                    padding=6,
                     background=colors["background_alt"],
                     mouse_callbacks={
                         "Button1": open_calendar_menu,
                     },
                 ),
 
-                widget.Spacer(length=6),
+                widget.Spacer(length=4),
 
                 widget.TextBox(
                     text="",
                     font=font,
-                    fontsize=font_size + 2,
+                    fontsize=font_size + 1,
                     foreground=colors["red"],
-                    padding=12,
+                    padding=9,
                     background=colors["background_alt"],
                     mouse_callbacks={"Button1": open_power_menu},
                 ),
 
-                widget.Spacer(length=8),
+                widget.Spacer(length=6),
             ],
-            40,
+            36,
             background=colors["background_alt"],
             opacity=0.96,
-            margin=[8, 8, 0, 64],
+            margin=[6, 8, 0, 64],
             border_width=[1, 1, 1, 1],
             border_color=colors["surface"],
         ),
