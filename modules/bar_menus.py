@@ -23,3 +23,7 @@ def open_battery_menu():
 
 def open_cpu_menu():
     _run_menu("cpu-menu.sh")
+
+
+def open_brightness_menu():
+    _run_menu("brightness-menu.sh")

@@ -1,5 +1,6 @@
 from libqtile.config import Key
 from libqtile.lazy import lazy
+from libqtile.widget.backlight import ChangeDirection
 
 from .powermenu import open_power_menu
 from .settings import mod, terminal, browser, file_manager
@@ -124,6 +125,19 @@ keys = [
     Key([], "XF86AudioPrev",
         lazy.spawn("playerctl previous"),
         desc="Previous track"),
+
+    Key(
+        [],
+        "XF86MonBrightnessUp",
+        lazy.widget["backlight"].change_backlight(ChangeDirection.UP, step=5),
+        desc="Increase screen brightness",
+    ),
+    Key(
+        [],
+        "XF86MonBrightnessDown",
+        lazy.widget["backlight"].change_backlight(ChangeDirection.DOWN, step=5),
+        desc="Decrease screen brightness",
+    ),
 
     # =====================================
     # Sistema

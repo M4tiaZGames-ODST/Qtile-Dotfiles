@@ -1,5 +1,5 @@
 from libqtile import widget
-from libqtile.widget.battery import BatteryStatus
+from libqtile.widget.battery import BatteryState, BatteryStatus
 
 from .settings import colors
 
@@ -10,6 +10,18 @@ def _battery_color(percent: float) -> str:
     if percent <= 0.50:
         return colors["yellow"]
     return colors["green"]
+
+
+def _battery_icon(percent: float) -> str:
+    if percent <= 0.20:
+        return ""
+    if percent <= 0.40:
+        return ""
+    if percent <= 0.60:
+        return ""
+    if percent <= 0.80:
+        return ""
+    return ""
 
 
 def _volume_color(volume: int) -> str:
@@ -25,6 +37,8 @@ def _volume_color(volume: int) -> str:
 class ColorBattery(widget.Battery):
     def build_string(self, status: BatteryStatus) -> str:
         text = super().build_string(status)
+        if status.state == BatteryState.DISCHARGING:
+            text = text.replace(self.discharge_char, _battery_icon(status.percent), 1)
         return f"<span foreground='{_battery_color(status.percent)}'>{text}</span>"
 
 

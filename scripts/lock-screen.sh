@@ -3,8 +3,72 @@
 set -euo pipefail
 
 wallpaper="$HOME/.config/qtile/assets/wallpapers/hello-world-pixel-3840x2160-15168.png"
+i3lock=$(command -v i3lock-color || command -v i3lock || true)
 xlock=$(command -v xlock || true)
-locker=$(command -v i3lock-color || command -v i3lock || true)
+
+if [[ -n "$i3lock" ]]; then
+    locker_package=$(rpm -qf --qf '%{NAME}' "$i3lock" 2>/dev/null || true)
+
+    if [[ "$locker_package" == "i3lock-color" ]]; then
+        greeter_text="FEDORA LINUX 45  ·  QTILE"
+        media_args=()
+
+        if command -v playerctl >/dev/null 2>&1 \
+            && [[ "$(playerctl status 2>/dev/null || true)" == "Playing" ]]; then
+            track=$(playerctl metadata --format '{{ artist }} — {{ title }}' 2>/dev/null || true)
+            track=${track//$'\n'/ }
+            track=${track//$'\r'/ }
+            track=${track:0:72}
+            [[ -n "$track" ]] || track="Reproduciendo audio"
+
+            greeter_text=$'       /       \n'"$track"$'\nUsa las teclas multimedia para controlar'
+            media_args=(
+                --custom-key-commands
+                "--cmd-media-play=playerctl play-pause"
+                "--cmd-media-pause=playerctl pause"
+                "--cmd-media-stop=playerctl stop"
+                "--cmd-media-next=playerctl next"
+                "--cmd-media-prev=playerctl previous"
+            )
+        fi
+
+        exec "$i3lock" \
+            --nofork \
+            --image "$wallpaper" \
+            --scale \
+            --clock \
+            --indicator \
+            --radius 104 \
+            --ring-width 7 \
+            --inside-color=181825dd \
+            --ring-color=b4befed9 \
+            --keyhl-color=89b4faff \
+            --bshl-color=f38ba8ff \
+            --line-color=00000000 \
+            --separator-color=00000000 \
+            --verif-color=a6e3a1ff \
+            --wrong-color=f38ba8ff \
+            --time-color=cdd6f4ff \
+            --date-color=b4befeff \
+            --greeter-color=cdd6f4ff \
+            --time-str=%H:%M \
+            --date-str="%A, %d %B" \
+            --time-pos="x:h*0.22" \
+            --date-pos="x:h*0.29" \
+            --ind-pos="x:h*0.53" \
+            --greeter-pos="x:h*0.80" \
+            --greeter-text="$greeter_text" \
+            --time-font="JetBrainsMono Nerd Font" \
+            --date-font="JetBrainsMono Nerd Font" \
+            --greeter-font="JetBrainsMono Nerd Font" \
+            --time-size=54 \
+            --date-size=18 \
+            --greeter-size=16 \
+            "${media_args[@]}"
+    fi
+
+    exec "$i3lock" -n -i "$wallpaper"
+fi
 
 if [[ -n "$xlock" ]]; then
     exec "$xlock" \
@@ -30,41 +94,5 @@ if [[ -n "$xlock" ]]; then
         -showdate
 fi
 
-if [[ -z "$locker" ]]; then
-    printf 'No compatible screen locker is installed.\n' >&2
-    exit 1
-fi
-
-locker_package=$(rpm -qf --qf '%{NAME}' "$locker" 2>/dev/null || true)
-if [[ "$locker_package" != "i3lock-color" ]]; then
-    exec "$locker" -n -i "$wallpaper"
-fi
-
-exec "$locker" \
-    --nofork \
-    --image "$wallpaper" \
-    --scale \
-    --clock \
-    --indicator \
-    --radius 112 \
-    --ring-width 8 \
-    --inside-color=1e1e2eaa \
-    --ring-color=b4befeaa \
-    --keyhl-color=89b4faff \
-    --bshl-color=f38ba8ff \
-    --line-color=00000000 \
-    --separator-color=00000000 \
-    --verif-color=a6e3a1ff \
-    --wrong-color=f38ba8ff \
-    --time-color=cdd6f4ff \
-    --date-color=b4befeff \
-    --greeter-color=cdd6f4ff \
-    --time-str=%H:%M:%S \
-    --date-str="%A, %d %B" \
-    --greeter-text="Desbloquea para continuar" \
-    --time-font="JetBrainsMono Nerd Font" \
-    --date-font="JetBrainsMono Nerd Font" \
-    --greeter-font="JetBrainsMono Nerd Font" \
-    --time-size=48 \
-    --date-size=18 \
-    --greeter-size=16
+printf 'No compatible screen locker is installed.\n' >&2
+exit 1
